@@ -5,10 +5,15 @@ from datetime import datetime, timedelta
 import re
 import requests
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
-YOUTUBE_API_KEY = "AIzaSyCcZaXXE3MODAM1BgE55ALbZMgsSHH3j3k"
+
+YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY")
 
 CONDITIONS_DIET = {
     "diabetes": {"tips": "🍎 High-fiber foods, whole grains, leafy greens, lean proteins, avoid sugar.", "query": "diabetes diet"},
@@ -232,3 +237,4 @@ def doctors_list():
 # -----------------------------
 if __name__ == "__main__":
     app.run(debug=True)
+
